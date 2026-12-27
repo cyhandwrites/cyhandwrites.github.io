@@ -64,6 +64,9 @@ figcaption i{grid-column:2;font-style:normal;font-size:16px;color:var(--soft)}
 .full{width:calc(100% + 2*var(--pad));max-width:none;margin:0 calc(var(--pad)*-1);max-height:80svh;object-fit:contain;border-bottom:1px solid var(--line)}
 @media(min-width:861px){.wide{aspect-ratio:16/9;max-height:none;object-fit:cover;object-position:50% 13%;border:0}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 clamp(16px,3vw,48px);align-items:center;margin:48px 0}
+.goods{grid-template-columns:minmax(0,600px);justify-content:center;gap:40px}
+.goods img{width:100%;aspect-ratio:1;object-fit:cover}
+.goods img:not(:last-child){aspect-ratio:20/23}
 .tl{display:grid;grid-template-columns:max-content 1fr;max-width:44em;margin:36px 0;border-top:3px solid var(--ink)}
 .tl dt,.tl dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tl dt{padding-right:30px;color:var(--soft)}
