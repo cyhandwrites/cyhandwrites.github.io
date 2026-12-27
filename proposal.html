@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提案合作｜CY</title><meta name="description" content="想找 CY 寫字、合作或授權作品，請填這份表單。">
+<link rel="icon" href="img/logo-s.webp" type="image/webp"><link rel="stylesheet" href="style.css"></head>
+<body class="proposal"><header style="background:#fff"><a class="logo" href="index.html" aria-label="CY 首頁"><img src="img/mark.png" alt="CY" width="48" height="48"></a><nav aria-label="主選單"><a href="works.html">作品</a><a href="taiwanese.html">臺灣人</a><a href="ugly.html">又醜又笨</a><a href="projects.html" aria-current=page>合作</a><a href="about.html">關於</a></nav></header>
+<main>
+<h1>提案合作</h1>
+<p>想找 CY 寫字、辦活動，或使用現有的作品，請填這份表單。</p>
+<form id="pf">
+<fieldset><legend>你是誰</legend>
+<div class="f"><label for="who">怎麼稱呼你</label><input id="who" name="稱呼" required autocomplete="name"></div>
+<div class="f"><label for="org">單位或品牌<i>選填</i></label><small id="org-h">個人提案可以不填。</small><input id="org" name="單位或品牌" aria-describedby="org-h"  autocomplete="organization"></div>
+<div class="f"><label for="reach">聯絡方式</label><small id="reach-h">Email 或電話，留一個你最常看的。</small><input id="reach" name="聯絡方式" required aria-describedby="reach-h"  ></div>
+</fieldset>
+<fieldset><legend>想做什麼</legend>
+<div class="f" role="group" aria-labelledby="kind-l"><span class="lb" id="kind-l">合作類型</span><small>可以選很多個。</small><div class="ck"><label><input type="checkbox" name="合作類型" value="手寫字或題字"><span>手寫字或題字</span></label><label><input type="checkbox" name="合作類型" value="書封與出版"><span>書封與出版</span></label><label><input type="checkbox" name="合作類型" value="品牌與廣告"><span>品牌與廣告</span></label><label><input type="checkbox" name="合作類型" value="展覽或活動"><span>展覽或活動</span></label><label><input type="checkbox" name="合作類型" value="工作坊或演講"><span>工作坊或演講</span></label><label><input type="checkbox" name="合作類型" value="授權使用現有作品"><span>授權使用現有作品</span></label><label><input type="checkbox" name="合作類型" value="其他"><span>其他</span></label></div><p class="err" id="kind-e" role="alert" hidden>請至少選一種合作類型。</p></div>
+<div class="f"><label for="what">內容說明</label><small id="what-h">想寫什麼字、為了什麼事。如果要用現有作品，請寫上是哪一件。</small><textarea id="what" name="內容說明" required aria-describedby="what-h"  rows="6"></textarea></div>
+<div class="f"><label for="use">會用在哪裡<i>選填</i></label><small id="use-h">例如書封、社群貼文、商品，以及預計使用多久。</small><textarea id="use" name="會用在哪裡" aria-describedby="use-h"  rows="3"></textarea></div>
+<div class="f"><label for="ref">參考連結<i>選填</i></label><small id="ref-h">企劃書或參考圖的雲端連結。</small><input id="ref" name="參考連結" aria-describedby="ref-h"  inputmode="url"></div>
+</fieldset>
+<fieldset><legend>時間與預算</legend>
+<div class="f"><label for="due">希望完成的日期<i>選填</i></label><input id="due" name="希望完成的日期" type="date"></div>
+<div class="f"><label for="money">預算<i>選填</i></label><small id="money-h">還沒定案的話，寫大概的範圍也可以。</small><input id="money" name="預算" aria-describedby="money-h"  ></div>
+</fieldset>
+<button class="btn" type="submit" id="go">送出提案</button>
+<p class="fine">送出的內容會存進 CY 的 Google 表單。</p>
+<noscript><p>這份表單需要開啟 JavaScript。你也可以直接到 Facebook 專頁私訊。</p></noscript>
+</form>
+<section id="done" hidden><h2 tabindex="-1">提案送出了，謝謝你</h2>
+<p>內容已經交給 CY。如果要補充，請到 <a href="https://www.facebook.com/cy.handwriting/">Facebook 專頁</a>私訊。</p></section>
+<section id="out" hidden><h2 tabindex="-1">沒有送出去，可能是網路斷了</h2>
+<p>你填的內容還在，可以再按一次「送出提案」。也可以複製下面的文字，到 Facebook 或 Instagram 私訊給 CY。</p>
+<textarea id="msg" rows="14" readonly aria-label="整理好的訊息"></textarea>
+<p class="act"><button class="btn" type="button" id="copy">複製訊息</button><a href="https://www.facebook.com/cy.handwriting/" target="_blank" rel="noopener">打開 Facebook</a><a href="https://www.instagram.com/cyhandwrites/" target="_blank" rel="noopener">打開 Instagram</a></p>
+<p id="said" role="status"></p></section></main>
+<footer><p>© CY。作品請勿改作、印製或販售。</p><p><a href="proposal.html">提案合作</a><a href="https://www.facebook.com/cy.handwriting/">Facebook</a><a href="https://www.instagram.com/cyhandwrites/">Instagram</a><a href="https://www.threads.com/@cyhandwrites">Threads</a></p></footer>
+<script>
+const f=document.getElementById('pf'),out=document.getElementById('out'),msg=document.getElementById('msg'),said=document.getElementById('said'),err=document.getElementById('kind-e'),go=document.getElementById('go'),done=document.getElementById('done');
+const URL_="https://docs.google.com/forms/d/e/1FAIpQLSfXZRbTjtX4GOkgQCKtAx4wQgArcEhcH53AwPlUXJolfvOPaQ/formResponse",ENTRY={"稱呼": 1021920775, "單位或品牌": 995646833, "聯絡方式": 1963901223, "合作類型": 546655541, "內容說明": 1998865281, "會用在哪裡": 260556487, "參考連結": 380796860, "希望完成的日期": 1947488646, "預算": 187004196};
+const show=x=>{x.hidden=false;x.querySelector('h2').focus({preventScroll:true});x.scrollIntoView()};
+const kinds=()=>[...f.querySelectorAll('[type=checkbox]:checked')].map(x=>x.value);
+f.addEventListener('change',()=>{if(kinds().length)err.hidden=true});
+f.addEventListener('input',()=>{out.hidden=true});
+f.addEventListener('submit',async e=>{e.preventDefault();if(go.disabled)return;
+if(!kinds().length){err.hidden=false;f.querySelector('[type=checkbox]').focus();return}
+const L=['【提案合作】'],D=new URLSearchParams();let k=false;
+for(const v of kinds())D.append('entry.'+ENTRY['合作類型'],v);
+for(const x of f.elements){if(x.type==='checkbox'){if(!k){L.push('合作類型：'+kinds().join('、'));k=true}continue}
+if(!x.name||!x.value.trim())continue;D.append('entry.'+ENTRY[x.name],x.value.trim());L.push(x.name+(x.tagName==='TEXTAREA'?'：\n':'：')+x.value.trim())}
+msg.value=L.join('\n');said.textContent='';out.hidden=true;go.disabled=true;go.textContent='送出中…';
+try{await fetch(URL_,{method:'POST',mode:'no-cors',body:D});f.reset();f.hidden=true;show(done)}
+catch(_){show(out)}
+go.disabled=false;go.textContent='送出提案'});
+document.getElementById('copy').addEventListener('click',async()=>{let ok=false;
+try{await navigator.clipboard.writeText(msg.value);ok=true}catch(_){msg.focus();msg.select();ok=document.execCommand('copy')}
+said.textContent=ok?'已複製。接著打開 Facebook 或 Instagram，貼到私訊裡送出。':'沒有複製成功，請手動選取上面的文字再複製。'})
+</script></body></html>
