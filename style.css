@@ -6,10 +6,15 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 main a:hover,footer a:hover{color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px var(--pad)}
-.logo{flex:none}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 28px;padding:22px var(--pad) 18px}
+.logo{grid-area:1/2}
+header nav{grid-area:1/1}
+.ext{grid-area:1/3;display:flex;justify-content:flex-end;gap:0 20px;margin:0;max-width:none;font-size:16px}
+.ext a{text-decoration:none;padding:6px 0;white-space:nowrap}
+.ext a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.motto{grid-column:1/-1;justify-self:center;margin:12px 0 4px;max-width:none;text-align:center;font-size:17px;line-height:1.6;text-wrap:balance}
 header.dark{color:#fff}.dark .logo img{filter:invert(1)}
-header nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 24px}
+header nav{display:flex;flex-wrap:wrap;gap:0 20px}
 header nav a{text-decoration:none;padding:6px 0;white-space:nowrap}
 header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 h1,h2{font-weight:700;line-height:1.45}
@@ -18,12 +23,32 @@ h2{font-size:26px;margin:64px 0 8px}
 p{margin:0 0 16px;max-width:34em}
 .face{display:grid;place-items:center;min-height:86svh;padding:4svh 0;border-bottom:1px solid var(--line)}
 .face img{width:min(100%,1280px,calc(74svh*var(--a)))}
-.index .face:first-child{min-height:calc(100svh - 84px)}
+.index .face:first-child{min-height:calc(100svh - 176px)}
 .index .say{font-size:clamp(28px,5vw,64px);max-width:none;margin:0;padding:18svh var(--pad);border-bottom:1px solid var(--line)}
 .more{font-size:clamp(22px,3vw,34px);max-width:none;margin:0;padding:12svh var(--pad)}
 main>.index{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46vw);gap:clamp(24px,4vw,72px);padding-left:var(--pad)}
 .view{position:sticky;top:0;height:100svh;display:grid;place-items:center;border-left:1px solid var(--line)}
 .view img{max-height:86svh;width:100%;object-fit:contain}
+.cases h2,.who h2{font-size:clamp(28px,4vw,50px);margin:0 0 32px}
+.index .cases{padding:14svh var(--pad);border-bottom:1px solid var(--line)}
+.cases .btn{margin-top:40px}
+.case{margin:0}
+.case a,.case div{display:block;text-decoration:none}
+.case img{width:100%}
+.c-wall img{aspect-ratio:21/9;object-fit:cover}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(16px,2.6vw,40px);margin-top:44px}
+.cg .case:not(.c-ad) img{aspect-ratio:3/2;object-fit:cover}
+.c-ad{grid-row:span 2}
+.c-ad a{height:100%;display:flex;flex-direction:column}
+.c-ad img{flex:1 1 0;min-height:0;object-fit:cover;object-position:50% 100%}
+figcaption{display:grid;grid-template-columns:max-content 1fr;gap:0 16px;padding-top:12px;line-height:1.6}
+figcaption span{color:var(--soft);font-variant-numeric:tabular-nums}
+figcaption i{grid-column:2;font-style:normal;font-size:16px;color:var(--soft)}
+.projects .cases{margin-top:40px}
+.projects .all{writing-mode:horizontal-tb;margin:88px 0 0;letter-spacing:0}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,80px);padding:12svh var(--pad);border-top:1px solid var(--line)}
+.who p{font-size:20px;line-height:1.9}
+.bio{margin-top:64px;border-top:3px solid var(--ink);max-width:46em}.bio h2{margin-top:20px}
 .jump{display:flex;flex-wrap:wrap;gap:2px 22px}
 .list section{display:grid;grid-template-columns:2.2em 1fr;gap:0 22px;margin:72px 0 0;padding-top:20px;border-top:3px solid var(--ink);scroll-margin-top:0}
 .list h2{writing-mode:vertical-rl;margin:0;letter-spacing:.08em;justify-self:start}
@@ -49,6 +74,15 @@ main>.index{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46vw);gap:
 .projects h2{writing-mode:vertical-rl;margin:0;letter-spacing:.08em;white-space:nowrap}
 .pj{list-style:none;margin:0;padding:0}
 .pj li{display:grid;grid-template-columns:4em 14em 1fr max-content;gap:0 20px;padding:11px 0;border-bottom:1px solid var(--line)}
+.diary main{padding:0 var(--pad) 96px}
+.diary h2{margin:72px 0 0;padding:14px 0 10px;border-top:3px solid var(--ink)}
+.diary article{display:grid;grid-template-columns:9em minmax(0,34em);gap:0 clamp(20px,4vw,64px);padding:36px 0 40px;border-top:1px solid var(--line)}
+.day{text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums}
+.day span{display:block;font-weight:400;font-size:16px;color:var(--soft)}
+.diary h3{margin:0 0 12px;font-size:24px;line-height:1.5}
+.diary article p{font-size:20px;line-height:2;margin:0 0 1.1em;overflow-wrap:anywhere}
+.diary article img{margin:8px 0 20px;border:1px solid var(--line)}
+.diary article .src{font-size:16px;margin:0;color:var(--soft)}
 .proposal main{padding:0 var(--pad) 96px}
 .btn{display:inline-block;padding:11px 26px;border:0;border-radius:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 main a.btn:hover,.btn:hover{background:var(--red);color:#fff}
@@ -80,7 +114,7 @@ textarea{resize:vertical}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;padding:24px var(--pad);border-top:1px solid var(--line);font-size:16px}
 footer a{margin-right:20px}
 @media(max-width:860px){
-header nav{gap:0 13px;font-size:16px}
+header{display:flex;flex-direction:column;gap:2px;padding:16px var(--pad) 10px}.logo img{width:64px;height:64px}.ext{display:none}header nav{justify-content:center;gap:0 15px;font-size:16px}.motto{font-size:15px;margin:4px 0}.cg{grid-template-columns:1fr;gap:36px;margin-top:36px}.c-ad a{display:block}.c-wall img{aspect-ratio:3/2}.who{display:block}.diary article{display:block;padding:28px 0 32px}.day{display:flex;gap:12px;align-items:baseline;margin-bottom:10px}.diary article p{font-size:19px}
 .face{min-height:0;padding:9svh 0}.index .face:first-child{min-height:70svh}
 main>.index{display:block;padding:0 var(--pad)}.view{display:none}
 .list li a{grid-template-columns:1fr 116px;gap:0 16px;align-items:center}.list li time{grid-row:2;grid-column:1;line-height:1.5}
@@ -88,3 +122,4 @@ main>.index{display:block;padding:0 var(--pad)}.view{display:none}
 .info{display:block}
 .pj li{grid-template-columns:3.4em 1fr}.pj li>:nth-child(n+3){grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(min-width:861px) and (max-width:1120px){header{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px}.logo{flex:0 0 100%;display:flex;justify-content:center}.motto{flex:0 0 100%}}
