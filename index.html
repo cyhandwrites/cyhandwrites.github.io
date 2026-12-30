@@ -47,7 +47,9 @@ html:not(.js) .only{display:none}
 .stop{display:flex;white-space:nowrap;gap:22px;align-items:baseline}.stop button{padding:6px 0}.stop p{margin:0;font-size:16px;color:var(--soft)}
 html:not(.js) .stop button,html:not(.js) .now p{display:none}
 .nav .ask{display:none}
-@media(max-width:1000px){.ext a:not(:first-child),.stop p{display:none}}
+.soc{display:none;gap:0 20px;margin:0;font-size:16px}.soc a{padding:8px 0}
+@media(max-width:1000px){.stop p{display:none}}
+@media(max-width:860px){.ext a:not(:first-child){display:none}.soc{display:flex}}
 @media(max-width:700px){.ext{display:none}.nav .ask{display:block;background:var(--ink);color:#fff;padding:6px 9px;line-height:1.5}.nav{align-items:center}}
 /* 放大 */
 dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:#fff;color:inherit;overflow:auto}
@@ -66,7 +68,7 @@ dialog::backdrop{background:none}
 #cap nav{display:flex;gap:24px;white-space:nowrap}#cap nav button,.x{padding:8px 0;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 .x{position:absolute;right:clamp(18px,5vw,80px);top:24px;opacity:0;transition:opacity .3s}
 @media(max-width:700px){
-body{font-size:17px}.top{display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 18px 4px;gap:0}.mark img{width:52px;height:52px}.nav{gap:clamp(9px,3.6vw,16px)}.foot{padding:6px 18px 8px;align-items:flex-end}.now{display:block}.now p{white-space:normal;line-height:1.5}.foot.used .now p{display:none}.now h1{font-size:19px}.stop button{padding:10px 0}
+body{font-size:17px}.top{display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 18px 4px;gap:0}.mark img{width:52px;height:52px}.nav{gap:clamp(9px,3.6vw,16px)}.foot{padding:6px 18px 4px;align-items:flex-end;flex-wrap:wrap}.soc{flex:0 0 100%}.now{display:block}.now p{white-space:normal;line-height:1.5}.foot.used .now p{display:none}.now h1{font-size:19px}.stop button{padding:10px 0}
 #show .in-box{padding:72px 18px 16px;gap:16px}#cap{grid-template-columns:1fr}#cap nav{justify-content:space-between}}
 @media(max-width:359px){.nav{font-size:15px;gap:8px}.nav .ask{padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition-duration:.01s!important}}
@@ -149,7 +151,7 @@ body{font-size:17px}.top{display:flex;flex-wrap:wrap;justify-content:space-betwe
 <a class="ink" id="w1296" href="w1296.html" draggable="false"><img src="wall/w1296-s.webp" alt="如果怕睡過頭，那就別睡了吧" width="1508" height="202" draggable="false" decoding="async"></a>
 </main>
 <div class="foot"><div class="now"><h1 class="sr">CY｜寫字的人</h1><p id="now" aria-hidden="true">你可以隨意滑動，點選其中一件作品。</p><label class="only">只看<select id="kinds"><option value="">全部作品</option><option value="turn">翻轉熟話</option><option value="dict">假辭典與考卷</option><option value="tired">厭世日常</option><option value="society">社會與性別</option><option value="again">反覆書寫</option><option value="case">合作案</option><option value="goods">商品</option></select></label></div>
-<div class="stop"><p>© CY。作品請勿改作、印製或販售。</p><button type="button" id="stop">停住</button></div></div>
+<div class="stop"><p>© CY。作品請勿改作、印製或販售。</p><button type="button" id="stop">停住</button></div><p class="soc"><a href="https://www.facebook.com/cy.handwriting/">Facebook</a><a href="https://www.instagram.com/cyhandwrites/">Instagram</a><a href="https://www.threads.com/@cyhandwrites">Threads</a></p></div>
 <dialog id="show" aria-labelledby="ti"><div class="in-box"><button type="button" class="x" data-x>回到牆上</button>
 <div id="stage"><img id="pic" alt=""></div>
 <div id="cap"><div><h2 id="ti" tabindex="-1"></h2><p id="me"></p><div id="do"></div></div><nav aria-label="前後作品"><button type="button" id="pv">上一件</button><button type="button" id="nx">下一件</button></nav></div></div></dialog>
