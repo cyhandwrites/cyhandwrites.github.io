@@ -61,6 +61,7 @@ html:not(.js) .only{display:none}
 .go{display:flex;gap:0 16px;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:16px;font-variant-numeric:tabular-nums}.go::-webkit-scrollbar{display:none}
 .go a{flex:none;text-decoration:none;color:var(--soft);padding:6px 0}.go a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,6vw,96px);align-items:start;margin-bottom:72px}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}h1.sr+.jump{margin-top:46px}
 .intro figure{margin:56px 0 0;position:sticky;top:calc(var(--top) + 24px)}.intro img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;filter:grayscale(1) contrast(1.08)}
 .intro figcaption{display:block;font-size:16px;color:var(--soft)}
 .about .tl{max-width:none}
