@@ -54,7 +54,10 @@ figcaption i{grid-column:2;font-style:normal;font-size:16px;color:var(--soft)}
 .only{position:sticky;top:0;z-index:1;margin:0;max-width:none;padding:10px 0;background:#fff}.only label{display:inline-flex;align-items:center;gap:8px}
 .only select{font:inherit;font-weight:700;color:inherit;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 2px center/11px;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:5px 22px 5px 0;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content}
 html:not(.js) .only{display:none}
-.list section[hidden]{display:none}
+.list section[hidden],.go[hidden]{display:none}
+.only{display:flex;align-items:center;gap:0 28px}.only label{flex:none}
+.go{display:flex;gap:0 16px;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:16px;font-variant-numeric:tabular-nums}.go::-webkit-scrollbar{display:none}
+.go a{flex:none;text-decoration:none;color:var(--soft);padding:6px 0}.go a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,6vw,96px);align-items:start;margin-bottom:72px}
 .intro figure{margin:56px 0 0;position:sticky;top:24px}.intro img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;filter:grayscale(1) contrast(1.08)}
 .intro figcaption{display:block;font-size:16px;color:var(--soft)}
@@ -106,7 +109,7 @@ html:not(.js) .only{display:none}
 .diary article p{font-size:20px;line-height:2;margin:0 0 1.1em;overflow-wrap:anywhere}
 .diary article img{margin:8px 0 20px;border:1px solid var(--line)}
 .diary article .src{font-size:16px;margin:0;color:var(--soft)}
-.proposal main{padding:0 var(--pad) 96px}
+.proposal main,.none main{padding:0 var(--pad) 96px}
 .btn{display:inline-block;padding:11px 26px;border:0;border-radius:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 main a.btn:hover,.btn:hover{background:var(--red);color:#fff}
 #pf{max-width:46em}
@@ -151,6 +154,8 @@ main>.index{display:block;padding:0 var(--pad)}.view{display:none}
 .list .yr{grid-template-columns:minmax(0,1fr);gap:8px 0}.list li a{grid-template-columns:1fr 116px;gap:0 16px;align-items:center}.list li time,.list li small{grid-row:2;grid-column:1;line-height:1.5}
 .list li img{display:block;grid-column:2;grid-row:1/3;width:116px;height:84px;object-fit:contain;border:1px solid var(--line)}
 .info{display:block}
+footer{padding-top:14px}footer a{display:inline-block;padding:8px 0;min-height:44px}
+.only{flex-wrap:wrap;padding:6px 0 0;border-bottom:1px solid var(--line)}.go{flex:0 0 calc(100% + var(--pad));margin-right:calc(var(--pad)*-1);padding-right:var(--pad);gap:0 18px}.go a{padding:8px 0;min-width:40px;text-align:center}.list section{scroll-margin-top:96px}
 .pj li{grid-template-columns:3.4em 1fr}.pj li>:nth-child(n+3){grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media(min-width:861px) and (max-width:1120px){header{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px}.logo{flex:0 0 100%;display:flex;justify-content:center}.motto{flex:0 0 100%}}
