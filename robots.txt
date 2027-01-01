@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://cyhandwrites.github.io/sitemap.xml
+Sitemap: https://cyhandwrites.com/sitemap.xml
